@@ -12,7 +12,7 @@ spec:
   project: default
   source:
     path: private-app
-    repoURL: https://github.com/Haevnen/webapp-infra.git
+    repoURL: git@github.com:Haevnen/webapp-infra-private.git
     targetRevision: HEAD
 
   syncPolicy:
