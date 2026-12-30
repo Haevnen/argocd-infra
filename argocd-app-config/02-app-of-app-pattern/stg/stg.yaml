@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: stg-cluster
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    namespace: stg
+    server: https://kubernetes.default.svc
+  project: default
+  source:
+    path: stg
+    repoURL: https://github.com/Haevnen/webapp-infra.git
+    targetRevision: HEAD
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - Validate=true
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false # disables deleting all application resources during auto sync
