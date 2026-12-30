@@ -22,6 +22,8 @@
       └── values.yaml
   ```
 
+  - Argo CD reads the `root-app` manifests and creates the child Applications.
+
 ![alt text](image.png)
 
 ![alt text](image-1.png)
